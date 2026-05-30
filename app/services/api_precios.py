@@ -69,7 +69,6 @@ def obtener_precios(provincia, fecha, producto):
         r = requests.get(url, timeout=10)
         r.raise_for_status()
         datos = r.json()
-        print("🔑 Claves del JSON:", list(datos.keys()))
         return datos.get("ListaEESSPrecio", [])
     except Exception as e:
         print("Error:", e)

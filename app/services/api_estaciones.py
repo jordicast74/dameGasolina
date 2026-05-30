@@ -39,7 +39,6 @@ def obtener_estaciones_por_comunidad(comunidad):
         respuesta = requests.get(url, timeout=10)
         respuesta.raise_for_status()
         datos = respuesta.json()
-        print("🔑 Claves del JSON:", list(datos.keys()))
         return datos.get("ListaEESSPrecio", [])
 
     except Exception as e:

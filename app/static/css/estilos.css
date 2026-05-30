@@ -50,15 +50,17 @@ header nav a {
     margin-left: 1.5rem;
     font-size: 0.95rem;
     font-weight: 500;
-    padding: 0.3rem 0.6rem;
-    border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
 }
 
 header nav a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.18);
     color: #ffffff;
+    transform: translateY(-1px);
 }
+
 
 
 /* --------- Títulos --------- */

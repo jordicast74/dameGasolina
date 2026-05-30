@@ -45,15 +45,21 @@ header .logo {
 }
 
 header nav a {
-    color: var(--text-secondary);
+    color: #ffffff;
     text-decoration: none;
     margin-left: 1.5rem;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 header nav a:hover {
-    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
 }
+
 
 /* --------- Títulos --------- */
 

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<h1>Postes marítimos</h1>
+<p class="subheadline">Consulta las postes marítimos disponibles por provincia</p>
+
+<form method="GET" action="/postes" class="buscador">
+    <label for="provincia">Selecciona una provincia:</label>
+    <select name="provincia" id="provincia">
+        <option value="">-- Selecciona --</option>
+
+        <option value="alava" {% if provincia == "alava" %}selected{% endif %}>Álava</option>
+        <option value="albacete" {% if provincia == "albacete" %}selected{% endif %}>Albacete</option>
+        <option value="alicante" {% if provincia == "alicante" %}selected{% endif %}>Alicante</option>
+        <option value="almeria" {% if provincia == "almeria" %}selected{% endif %}>Almería</option>
+        <option value="asturias" {% if provincia == "asturias" %}selected{% endif %}>Asturias</option>
+        <option value="avila" {% if provincia == "avila" %}selected{% endif %}>Ávila</option>
+        <option value="badajoz" {% if provincia == "badajoz" %}selected{% endif %}>Badajoz</option>
+        <option value="barcelona" {% if provincia == "barcelona" %}selected{% endif %}>Barcelona</option>
+        <option value="burgos" {% if provincia == "burgos" %}selected{% endif %}>Burgos</option>
+        <option value="caceres" {% if provincia == "caceres" %}selected{% endif %}>Cáceres</option>
+        <option value="cadiz" {% if provincia == "cadiz" %}selected{% endif %}>Cádiz</option>
+        <option value="cantabria" {% if provincia == "cantabria" %}selected{% endif %}>Cantabria</option>
+        <option value="castellon" {% if provincia == "castellon" %}selected{% endif %}>Castellón</option>
+        <option value="ceuta" {% if provincia == "ceuta" %}selected{% endif %}>Ceuta</option>
+        <option value="ciudad real" {% if provincia == "ciudad real" %}selected{% endif %}>Ciudad Real</option>
+        <option value="cordoba" {% if provincia == "cordoba" %}selected{% endif %}>Córdoba</option>
+        <option value="cuenca" {% if provincia == "cuenca" %}selected{% endif %}>Cuenca</option>
+        <option value="girona" {% if provincia == "girona" %}selected{% endif %}>Girona</option>
+        <option value="granada" {% if provincia == "granada" %}selected{% endif %}>Granada</option>
+        <option value="guadalajara" {% if provincia == "guadalajara" %}selected{% endif %}>Guadalajara</option>
+        <option value="guipuzcoa" {% if provincia == "guipuzcoa" %}selected{% endif %}>Guipúzcoa</option>
+        <option value="huelva" {% if provincia == "huelva" %}selected{% endif %}>Huelva</option>
+        <option value="huesca" {% if provincia == "huesca" %}selected{% endif %}>Huesca</option>
+        <option value="illes balears" {% if provincia == "illes balears" %}selected{% endif %}>Illes Balears</option>
+        <option value="jaen" {% if provincia == "jaen" %}selected{% endif %}>Jaén</option>
+        <option value="la coruña" {% if provincia == "la coruña" %}selected{% endif %}>La Coruña</option>
+        <option value="la rioja" {% if provincia == "la rioja" %}selected{% endif %}>La Rioja</option>
+        <option value="las palmas" {% if provincia == "las palmas" %}selected{% endif %}>Las Palmas</option>
+        <option value="leon" {% if provincia == "leon" %}selected{% endif %}>León</option>
+        <option value="lleida" {% if provincia == "lleida" %}selected{% endif %}>Lleida</option>
+        <option value="lugo" {% if provincia == "lugo" %}selected{% endif %}>Lugo</option>
+        <option value="madrid" {% if provincia == "madrid" %}selected{% endif %}>Madrid</option>
+        <option value="malaga" {% if provincia == "malaga" %}selected{% endif %}>Málaga</option>
+        <option value="melilla" {% if provincia == "melilla" %}selected{% endif %}>Melilla</option>
+        <option value="murcia" {% if provincia == "murcia" %}selected{% endif %}>Murcia</option>
+        <option value="navarra" {% if provincia == "navarra" %}selected{% endif %}>Navarra</option>
+        <option value="ourense" {% if provincia == "ourense" %}selected{% endif %}>Ourense</option>
+        <option value="palencia" {% if provincia == "palencia" %}selected{% endif %}>Palencia</option>
+        <option value="pontevedra" {% if provincia == "pontevedra" %}selected{% endif %}>Pontevedra</option>
+        <option value="salamanca" {% if provincia == "salamanca" %}selected{% endif %}>Salamanca</option>
+        <option value="segovia" {% if provincia == "segovia" %}selected{% endif %}>Segovia</option>
+        <option value="sevilla" {% if provincia == "sevilla" %}selected{% endif %}>Sevilla</option>
+        <option value="soria" {% if provincia == "soria" %}selected{% endif %}>Soria</option>
+        <option value="tarragona" {% if provincia == "tarragona" %}selected{% endif %}>Tarragona</option>
+        <option value="tenerife" {% if provincia == "tenerife" %}selected{% endif %}>Tenerife</option>
+        <option value="teruel" {% if provincia == "teruel" %}selected{% endif %}>Teruel</option>
+        <option value="toledo" {% if provincia == "toledo" %}selected{% endif %}>Toledo</option>
+        <option value="valencia" {% if provincia == "valencia" %}selected{% endif %}>Valencia</option>
+        <option value="valladolid" {% if provincia == "valladolid" %}selected{% endif %}>Valladolid</option>
+        <option value="vizcaya" {% if provincia == "vizcaya" %}selected{% endif %}>Vizcaya</option>
+        <option value="zamora" {% if provincia == "zamora" %}selected{% endif %}>Zamora</option>
+        <option value="zaragoza" {% if provincia == "zaragoza" %}selected{% endif %}>Zaragoza</option>
+    </select>
+
+    <button type="submit">Buscar</button>
+</form>
+
+
+{% if postes %}
+    <h3>Resultados para {{ provincia }}</h3>
+    <ul class="estaciones-lista">
+        {% for p in postes %}
+            <li class="estacion-card">
+                <strong>{{ p.Rótulo }}</strong> - {{ p.Puerto }}
+            </li>
+        {% endfor %}
+    </ul>
+{% elif provincia %}
+    <p>No se han encontrado postes para {{ provincia }}.</p>
+{% endif %}
+
+<div class="hero-wrapper">
+    <img src="/static/img/postes.png"
+         alt="Poste marítimo"
+         class="hero-apple">
+</div>
+{% endblock %}

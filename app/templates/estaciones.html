@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<h1>Estaciones de servicio</h1>
+<p class="subheadline">Consulta las estaciones disponibles por comunidad autónoma</p>
+
+<form method="GET" action="/estaciones" class="buscador">
+    <label for="comunidad">Comunidad autónoma</label>
+
+    <select name="comunidad" id="comunidad">
+        <option value="">Selecciona una opción</option>
+        <option value="andalucia" {% if comunidad == "andalucia" %}selected{% endif %}>Andalucía</option>
+        <option value="aragon" {% if comunidad == "aragon" %}selected{% endif %}>Aragón</option>
+        <option value="asturias" {% if comunidad == "asturias" %}selected{% endif %}>Asturias</option>
+        <option value="baleares" {% if comunidad == "baleares" %}selected{% endif %}>Islas Baleares</option>
+        <option value="canarias" {% if comunidad == "canarias" %}selected{% endif %}>Canarias</option>
+        <option value="cantabria" {% if comunidad == "cantabria" %}selected{% endif %}>Cantabria</option>
+        <option value="castilla y leon" {% if comunidad == "castilla y leon" %}selected{% endif %}>Castilla y León</option>
+        <option value="castilla la mancha" {% if comunidad == "castilla la mancha" %}selected{% endif %}>Castilla-La Mancha</option>
+        <option value="cataluña" {% if comunidad == "cataluña" %}selected{% endif %}>Cataluña</option>
+        <option value="ceuta" {% if comunidad == "ceuta" %}selected{% endif %}>Ceuta</option>
+        <option value="comunidad valenciana" {% if comunidad == "comunidad valenciana" %}selected{% endif %}>Comunidad Valenciana</option>
+        <option value="extremadura" {% if comunidad == "extremadura" %}selected{% endif %}>Extremadura</option>
+        <option value="galicia" {% if comunidad == "galicia" %}selected{% endif %}>Galicia</option>
+        <option value="la rioja" {% if comunidad == "la rioja" %}selected{% endif %}>La Rioja</option>
+        <option value="madrid" {% if comunidad == "madrid" %}selected{% endif %}>Comunidad de Madrid</option>
+        <option value="melilla" {% if comunidad == "melilla" %}selected{% endif %}>Melilla</option>
+        <option value="murcia" {% if comunidad == "murcia" %}selected{% endif %}>Región de Murcia</option>
+        <option value="navarra" {% if comunidad == "navarra" %}selected{% endif %}>Navarra</option>
+        <option value="pais vasco" {% if comunidad == "pais vasco" %}selected{% endif %}>País Vasco</option>
+    </select>
+
+    <button type="submit">Buscar</button>
+</form>
+
+{% if estaciones %}
+    <h2>Resultados para {{ comunidad }}</h2>
+
+    <ul class="estaciones-lista">
+        {% for e in estaciones %}
+        <li class="estacion-card">
+            <div class="estacion-header">
+                <strong>{{ e.Rótulo }}</strong>
+            </div>
+
+            <div class="estacion-meta">
+                <span>{{ e.Dirección }}</span>
+                <span>{{ e.Localidad }}</span>
+                <span>{{ e.Municipio }}</span>
+                <span>{{ e.Provincia }}</span>
+            </div>
+
+            <div class="estacion-precio">
+                {{ e.PrecioProducto }} €
+                <small>/ litro</small>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+
+{% elif comunidad %}
+    <p class="missatge-info">No se han encontrado estaciones para <strong>{{ comunidad }}</strong>.</p>
+{% endif %}
+
+<div class="hero-wrapper">
+    <img src="/static/img/estaciones.png"
+         alt="Estación de servicio moderna"
+         class="hero-apple">
+</div>
+
+{% endblock %}
+

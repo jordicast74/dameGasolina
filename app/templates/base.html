@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta de carburantes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='../static/css/estilos.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Aplicación de consulta de carburantes</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Inicio</a>
+            <a href="{{ url_for('estaciones') }}">Estaciones</a>
+            <a href="{{ url_for('postes') }}">Postes marítimos</a>
+            <a href="{{ url_for('precios') }}">Precios</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        {% block contenido %}{% endblock %}
+    </main>
+
+</body>
+</html>
